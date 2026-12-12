@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {createRequire} from 'node:module';
 const source=readFileSync(new URL('./workflows/release.yml',import.meta.url),'utf8');
 
 function jobEnabled(name, {event, artifactsOnly, prepare = 'success', build = 'success', validation = 'success'}) {
@@ -55,4 +56,27 @@ test('signing uses protected API credentials and a memory budget suitable for th
  assert.match(build,/--mac.*--publish never/);
  assert.doesNotMatch(build,/APPLE_APP_SPECIFIC_PASSWORD|matrix.script/);
  assert.match(build,/name: Remove notarization key\n\s+if: always\(\)/);
+});
+
+// electron-builder#10172 fixed the macOS keychain unlock failure in app-builder-lib 26.16.1.
+// Check the package actually loaded by each CLI, including the desktop workspace used by Release.
+for (const manifest of ['../package.json', '../apps/desktop/package.json']) {
+ test(`the packager resolved from ${manifest} includes the macOS keychain fix`, () => {
+  const workspace = createRequire(new URL(manifest, import.meta.url));
+  const builder = createRequire(workspace.resolve('electron-builder/package.json'));
+  const {version, peerDependencies} = builder('app-builder-lib/package.json');
+  for (const peer of ['dmg-builder', 'electron-builder-squirrel-windows']) {
+   assert.equal(builder(`${peer}/package.json`).version, peerDependencies[peer], `Mismatched ${peer} peer`);
+  }
+  const [major, minor, patch] = version.split('.').map(Number);
+  assert.ok(major > 26 || (major === 26 && (minor > 16 || (minor === 16 && patch >= 1))),
+   `app-builder-lib ${version} lacks the v26.16.1 keychain fix`);
+ });
+}
+
+test('the macOS build uses a supported Node runtime for @electron/rebuild', () => {
+ const build = source.split('\n  build:\n')[1].split('\n  publish:\n')[0];
+ const version = build.match(/node-version: ['"]?(\d+)\.(\d+)\.(\d+)/);
+ assert.ok(version && (+version[1] > 22 || (+version[1] === 22 && +version[2] >= 12)),
+  '@electron/rebuild requires Node 22.12 or newer for packaging');
 });
