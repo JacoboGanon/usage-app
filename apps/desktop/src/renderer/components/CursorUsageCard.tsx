@@ -5,7 +5,7 @@ import { SubscriptionBadge } from './SubscriptionBadge'
 import { ProgressBar } from './ProgressBar'
 import { RefreshButton } from './RefreshButton'
 import { formatTime } from '../utils/formatters'
-import type { UsageUpdate } from '../../types'
+import type { UsageUpdate } from '../../types/usage'
 
 interface CursorUsageCardProps {
   data: UsageUpdate | null

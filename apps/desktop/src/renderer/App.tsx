@@ -8,7 +8,7 @@ import { Footer } from './components/Footer'
 import { SettingsPanel } from './components/SettingsPanel'
 import { useUsageData } from './hooks/useUsageData'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { ProviderName } from '../types'
+import type { ProviderName } from '../types/usage'
 
 const DEFAULT_POLL_INTERVAL_MS = 30000
 const MIN_POLL_INTERVAL_MS = 5000

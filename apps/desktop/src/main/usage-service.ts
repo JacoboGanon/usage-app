@@ -323,8 +323,6 @@ function parseUsageResponse(usage: ClaudeApiUsageResponse, subscriptionType = 'U
     sessionResetTime: parseResetTime(usage.five_hour?.resets_at),
     weeklyUsagePercent: (usage.seven_day?.utilization ?? 0) / 100,
     weeklyResetTime: parseResetTime(usage.seven_day?.resets_at),
-    opusUsagePercent: (usage.seven_day_opus?.utilization ?? 0) / 100,
-    sonnetUsagePercent: (usage.seven_day_sonnet?.utilization ?? 0) / 100,
     lastError: null,
     lastUpdated: new Date().toISOString()
   }
@@ -342,8 +340,6 @@ function createErrorUpdate(error: string, hasCredentials = false, subscriptionTy
     sessionResetTime: null,
     weeklyUsagePercent: 0,
     weeklyResetTime: null,
-    opusUsagePercent: 0,
-    sonnetUsagePercent: 0,
     lastError: error,
     lastUpdated: new Date().toISOString()
   }
@@ -504,11 +500,8 @@ function parseCursorUsageResponse(usage: CursorApiUsageResponse): CursorUsageDat
   return {
     hasCredentials: true,
     membershipType: usage?.membershipType || 'Unknown',
-    totalUsagePercent: plan.totalPercentUsed ?? 0,
-    apiUsagePercent: plan.apiPercentUsed ?? 0,
     usedRequests: plan.used ?? 0,
     limitRequests: plan.limit ?? 0,
-    remainingRequests: plan.remaining ?? 0,
     billingCycleEnd: usage?.billingCycleEnd || null,
     lastError: null,
     lastUpdated: new Date().toISOString()
@@ -522,11 +515,8 @@ function createCursorErrorUpdate(error: string, hasCredentials = false): CursorU
   return {
     hasCredentials,
     membershipType: hasCredentials ? 'Unknown' : 'Not configured',
-    totalUsagePercent: 0,
-    apiUsagePercent: 0,
     usedRequests: 0,
     limitRequests: 0,
-    remainingRequests: 0,
     billingCycleEnd: null,
     lastError: error,
     lastUpdated: new Date().toISOString()
@@ -640,13 +630,6 @@ export function setPollInterval(nextIntervalMs: number): number {
     }, pollIntervalMs)
   }
 
-  return pollIntervalMs
-}
-
-/**
- * Gets the current poll interval in milliseconds
- */
-export function getPollInterval(): number {
   return pollIntervalMs
 }
 

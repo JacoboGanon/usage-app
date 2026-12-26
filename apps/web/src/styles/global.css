@@ -21,10 +21,6 @@
   --color-accent-primary: #3b82f6;
   --color-accent-glow: #60a5fa;
 
-  /* Secondary accents */
-  --color-accent-pink: #ec4899;
-  --color-accent-cyan: #06b6d4;
-
   /* Fonts - distinctive choices */
   --font-display: 'Space Mono', 'SF Mono', monospace;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -32,17 +28,9 @@
 
   /* Animation timing */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
 
   /* Custom animations */
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) forwards;
-  --animate-fade-in: fade-in 0.5s ease-out forwards;
-  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
-  --animate-terminal-blink: terminal-blink 1s step-end infinite;
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-orbit: orbit 20s linear infinite;
 }
 
 /* Keyframes */
@@ -55,11 +43,6 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes pulse-glow {
@@ -84,16 +67,6 @@
   66% { transform: translateY(-4px) rotate(-0.5deg); }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(200px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
-}
-
 @keyframes gradient-flow {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -104,19 +77,9 @@
   50% { transform: scale(1.05); opacity: 0.8; }
 }
 
-@keyframes data-pulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.02); }
-}
-
 @keyframes scan {
   0% { transform: translateY(-100vh); }
   100% { transform: translateY(100vh); }
-}
-
-@keyframes glow-line {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.8; }
 }
 
 /* Base styles */
@@ -237,34 +200,6 @@ body {
   bottom: 10%;
   left: 20%;
   animation-delay: -5s;
-}
-
-/* Glass card base */
-.glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    rgba(255, 255, 255, 0.01) 100%
-  );
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
-  overflow: hidden;
-}
-
-.glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 100%
-  );
 }
 
 /* Terminal card with depth */
@@ -599,7 +534,6 @@ body {
 .stagger-4 { animation-delay: 0.2s; }
 .stagger-5 { animation-delay: 0.3s; }
 .stagger-6 { animation-delay: 0.4s; }
-.stagger-7 { animation-delay: 0.5s; }
 
 /* App mockup - more polished */
 .app-mockup {
@@ -700,94 +634,6 @@ body {
   background: var(--color-accent-codex);
   animation: pulse-glow 2s ease-in-out infinite;
   opacity: 0.4;
-}
-
-/* Data visualization elements */
-.progress-bar {
-  height: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-}
-
-.progress-bar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  animation: shimmer 2s linear infinite;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  position: relative;
-  transition: width 1s var(--ease-out-expo);
-}
-
-.progress-bar-fill::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
-  background: inherit;
-  border-radius: 50%;
-  box-shadow: 0 0 10px currentColor;
-}
-
-/* Hover lift effect */
-.hover-lift {
-  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-/* Icon container with glow */
-.icon-glow {
-  position: relative;
-}
-
-.icon-glow::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  background: radial-gradient(circle, currentColor 0%, transparent 70%);
-  opacity: 0.15;
-  filter: blur(8px);
-  transition: opacity 0.3s ease;
-}
-
-.icon-glow:hover::before {
-  opacity: 0.25;
-}
-
-/* Shimmer effect for loading states */
-.shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent 100%
-  );
-  animation: shimmer 2s linear infinite;
 }
 
 /* Focus states for accessibility */

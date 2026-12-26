@@ -1,13 +1,10 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
-import { getUsageUpdate, startPolling, stopPolling, getPollInterval, setPollInterval, setCursorToken, getCursorToken, initCursorToken, refreshProvider, type ProviderName } from './usage-service'
+import { getUsageUpdate, startPolling, stopPolling, setPollInterval, setCursorToken, getCursorToken, initCursorToken, refreshProvider, type ProviderName } from './usage-service'
 import { getRecentUsages, getChartData, setAppStartTime } from './recent-usage-service'
 import type { UsageFilterMode, ProviderFilter } from '../types/usage'
 
 let mainWindow: BrowserWindow | null = null
-
-// Track when the app started for session filtering
-const appStartedAt = new Date()
 
 function createWindow() {
   const preloadPath = join(__dirname, '../preload/index.mjs')
@@ -49,10 +46,6 @@ ipcMain.handle('get-usage', async () => {
   return await getUsageUpdate()
 })
 
-ipcMain.handle('get-poll-interval', () => {
-  return getPollInterval()
-})
-
 ipcMain.handle('set-poll-interval', (_event, nextIntervalMs: number) => {
   return setPollInterval(nextIntervalMs)
 })
@@ -92,9 +85,6 @@ ipcMain.handle('reset-session', () => {
 app.whenReady().then(async () => {
   // Initialize stored cursor token before creating window
   await initCursorToken()
-
-  // Set app start time for session filtering
-  setAppStartTime(appStartedAt)
 
   createWindow()
 

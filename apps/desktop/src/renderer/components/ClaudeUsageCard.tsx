@@ -5,7 +5,7 @@ import { SubscriptionBadge, extractMultiplier } from './SubscriptionBadge'
 import { ProgressBar } from './ProgressBar'
 import { RefreshButton } from './RefreshButton'
 import { formatTime } from '../utils/formatters'
-import type { UsageUpdate } from '../../types'
+import type { UsageUpdate } from '../../types/usage'
 
 interface ClaudeUsageCardProps {
   data: UsageUpdate | null

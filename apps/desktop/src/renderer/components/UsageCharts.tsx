@@ -21,9 +21,9 @@ interface UsageChartsProps {
 }
 
 const PROVIDER_COLORS = {
-  claude: { primary: '#a855f7', gradient: ['#c084fc', '#7c3aed'] },
-  codex: { primary: '#10b981', gradient: ['#34d399', '#059669'] },
-  cursor: { primary: '#0ea5e9', gradient: ['#38bdf8', '#0284c7'] }
+  claude: '#a855f7',
+  codex: '#10b981',
+  cursor: '#0ea5e9'
 }
 
 const PROVIDER_LABELS = {
@@ -92,21 +92,17 @@ export function UsageCharts({ entries, isLoading }: UsageChartsProps) {
   const providerData = useMemo(() => {
     const byProvider = entries.reduce((acc, entry) => {
       if (!acc[entry.provider]) {
-        acc[entry.provider] = { cost: 0, tokens: 0, count: 0 }
+        acc[entry.provider] = { cost: 0 }
       }
       acc[entry.provider].cost += entry.cost
-      acc[entry.provider].tokens += entry.totalTokens
-      acc[entry.provider].count += 1
       return acc
-    }, {} as Record<string, { cost: number; tokens: number; count: number }>)
+    }, {} as Record<string, { cost: number }>)
 
     return Object.entries(byProvider).map(([provider, data]) => ({
       name: PROVIDER_LABELS[provider as keyof typeof PROVIDER_LABELS] || provider,
       provider,
       cost: data.cost,
-      tokens: data.tokens,
-      count: data.count,
-      color: PROVIDER_COLORS[provider as keyof typeof PROVIDER_COLORS]?.primary || '#64748b'
+      color: PROVIDER_COLORS[provider as keyof typeof PROVIDER_COLORS] || '#64748b'
     }))
   }, [entries])
 
@@ -165,13 +161,11 @@ export function UsageCharts({ entries, isLoading }: UsageChartsProps) {
       .reduce((acc, entry) => {
         const projectName = entry.projectName || 'Unknown'
         if (!acc[projectName]) {
-          acc[projectName] = { cost: 0, tokens: 0, count: 0 }
+          acc[projectName] = { cost: 0 }
         }
         acc[projectName].cost += entry.cost
-        acc[projectName].tokens += entry.totalTokens
-        acc[projectName].count += 1
         return acc
-      }, {} as Record<string, { cost: number; tokens: number; count: number }>)
+      }, {} as Record<string, { cost: number }>)
 
     return Object.entries(byProject)
       .map(([name, data]) => {
@@ -179,10 +173,7 @@ export function UsageCharts({ entries, isLoading }: UsageChartsProps) {
         const lastFolder = name.split('/').filter(Boolean).pop() || name
         return {
           name: lastFolder,
-          fullName: name,
-          cost: data.cost,
-          tokens: data.tokens,
-          count: data.count
+          cost: data.cost
         }
       })
       .sort((a, b) => b.cost - a.cost)
@@ -194,21 +185,17 @@ export function UsageCharts({ entries, isLoading }: UsageChartsProps) {
     const byModel = entries.reduce((acc, entry) => {
       const modelName = formatModelName(entry.model)
       if (!acc[modelName]) {
-        acc[modelName] = { cost: 0, tokens: 0, count: 0, provider: entry.provider }
+        acc[modelName] = { cost: 0, provider: entry.provider }
       }
       acc[modelName].cost += entry.cost
-      acc[modelName].tokens += entry.totalTokens
-      acc[modelName].count += 1
       return acc
-    }, {} as Record<string, { cost: number; tokens: number; count: number; provider: string }>)
+    }, {} as Record<string, { cost: number; provider: string }>)
 
     return Object.entries(byModel)
       .map(([name, data]) => ({
         name,
         cost: data.cost,
-        tokens: data.tokens,
-        count: data.count,
-        color: PROVIDER_COLORS[data.provider as keyof typeof PROVIDER_COLORS]?.primary || '#64748b'
+        color: PROVIDER_COLORS[data.provider as keyof typeof PROVIDER_COLORS] || '#64748b'
       }))
       .sort((a, b) => b.cost - a.cost)
       .slice(0, 6)
