@@ -35,14 +35,9 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: ${{ (runner.os != 'Linux' || !startsWith(runner.name, 'portfolio-m4-')) && 'pnpm' || '' }}
 
       - name: Ensure tag does not exist
         run: |
@@ -96,7 +91,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           ref: ${{ needs.prepare.outputs.ref != '' && needs.prepare.outputs.ref || github.ref }}
 
       - uses: pnpm/action-setup@v4
@@ -109,13 +104,10 @@ jobs:
           cache: ${{ (runner.os != 'Linux' || !startsWith(runner.name, 'portfolio-m4-')) && 'pnpm' || '' }}
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile --prefer-offline
 
-      - name: Type check
-        run: pnpm run typecheck
-
-      - name: Run tests
-        run: pnpm run test
+      - name: Typecheck and test in parallel
+        run: pnpm exec turbo run typecheck test --concurrency=100%
 
   build:
     needs: [ test, prepare ]
@@ -133,7 +125,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           ref: ${{ needs.prepare.outputs.ref != '' && needs.prepare.outputs.ref || github.ref }}
 
       - uses: pnpm/action-setup@v4
@@ -147,7 +139,7 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Clean previous installers
         run: rm -rf apps/desktop/dist/*
