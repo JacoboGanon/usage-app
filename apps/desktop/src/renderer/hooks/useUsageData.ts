@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import type { UsageUpdate } from '../../types'
+import type { UsageUpdate } from '../../types/usage'
 
 interface UseUsageDataReturn {
   data: UsageUpdate | null

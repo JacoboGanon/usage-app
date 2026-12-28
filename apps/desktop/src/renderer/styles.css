@@ -14,10 +14,6 @@
   --color-accent-2: #764ba2;
   --color-accent-3: #f093fb;
 
-  /* Model colors */
-  --color-opus: #f59e0b;
-  --color-sonnet: #06b6d4;
-
   /* Custom fonts */
   --font-display: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -31,7 +27,6 @@
   --animate-shake: shake 0.5s ease-in-out;
   --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
   --animate-blink: blink 2s ease-in-out infinite;
-  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
 }
 
 /* ==========================================
@@ -235,10 +230,7 @@ html {
 /* ==========================================
    Loading State
    ========================================== */
-.loading .gauge-value,
-.loading .stat-value,
-.loading .model-value,
-.loading .timer-value {
+.loading .model-value {
   animation: shimmer 1.5s ease-in-out infinite;
 }
 

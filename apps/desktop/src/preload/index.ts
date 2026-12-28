@@ -3,33 +3,10 @@ import type { UsageUpdate, RecentUsagesData, UsageChartData, ProviderName, Usage
 
 // Expose protected methods to the renderer process
 contextBridge.exposeInMainWorld('electronAPI', {
-  // Example IPC methods
-  sendMessage: (channel: string, data: unknown) => {
-    const validChannels = ['toMain']
-    if (validChannels.includes(channel)) {
-      ipcRenderer.send(channel, data)
-    }
-  },
-  onMessage: (channel: string, callback: (...args: unknown[]) => void) => {
-    const validChannels = ['fromMain']
-    if (validChannels.includes(channel)) {
-      ipcRenderer.on(channel, (_event: IpcRendererEvent, ...args: unknown[]) => callback(...args))
-    }
-  },
-  // App info
-  versions: {
-    node: process.versions.node,
-    chrome: process.versions.chrome,
-    electron: process.versions.electron
-  },
-
   // Usage API
   usage: {
     // Get current usage data
     getUsage: (): Promise<UsageUpdate> => ipcRenderer.invoke('get-usage'),
-
-    // Get poll interval in milliseconds
-    getPollInterval: (): Promise<number> => ipcRenderer.invoke('get-poll-interval'),
 
     // Set poll interval in milliseconds
     setPollInterval: (nextIntervalMs: number): Promise<number> => ipcRenderer.invoke('set-poll-interval', nextIntervalMs),

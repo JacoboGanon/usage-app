@@ -6,8 +6,6 @@ export interface ClaudeUsageData {
   sessionResetTime: string | null
   weeklyUsagePercent: number
   weeklyResetTime: string | null
-  opusUsagePercent: number
-  sonnetUsagePercent: number
   lastError: string | null
   lastUpdated: string
 }
@@ -28,11 +26,8 @@ export interface CodexUsageData {
 export interface CursorUsageData {
   hasCredentials: boolean
   membershipType: string
-  totalUsagePercent: number
-  apiUsagePercent: number
   usedRequests: number
   limitRequests: number
-  remainingRequests: number
   billingCycleEnd: string | null
   lastError: string | null
   lastUpdated: string

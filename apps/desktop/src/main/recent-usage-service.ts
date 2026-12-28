@@ -56,13 +56,6 @@ export function setAppStartTime(time: Date): void {
   appStartTime = time
 }
 
-/**
- * Gets the app start time
- */
-export function getAppStartTime(): Date {
-  return appStartTime
-}
-
 interface ClaudeJSONLEntry {
   type?: string
   message?: {
@@ -513,9 +506,7 @@ async function fetchCursorUsagePage(
  * Parses Cursor usage events into RecentUsageEntry format
  */
 function parseCursorEvents(
-  events: CursorUsageEvent[],
-  _pricing: LiteLLMPricingData,
-  startIndex: number
+  events: CursorUsageEvent[]
 ): RecentUsageEntry[] {
   const entries: RecentUsageEntry[] = []
 
@@ -537,7 +528,7 @@ function parseCursorEvents(
     const timestamp = event.timestamp ? new Date(parseInt(event.timestamp, 10)) : new Date()
 
     entries.push({
-      id: `cursor-${timestamp.getTime()}-${startIndex + entries.length}`,
+      id: `cursor-${timestamp.getTime()}-${entries.length}`,
       timestamp,
       provider: 'cursor',
       model,
@@ -558,7 +549,6 @@ function parseCursorEvents(
  */
 async function fetchCursorUsageEvents(
   sessionToken: string,
-  pricing: LiteLLMPricingData,
   pageSize = 1000
 ): Promise<RecentUsageEntry[]> {
   // First request to get total count and first batch (pages are 1-indexed)
@@ -589,7 +579,7 @@ async function fetchCursorUsageEvents(
     }
   }
 
-  return parseCursorEvents(allEvents, pricing, 0)
+  return parseCursorEvents(allEvents)
 }
 
 /**
@@ -697,7 +687,7 @@ export async function getRecentUsages(
     try {
       const cursorToken = getCursorToken()
       if (cursorToken) {
-        const cursorEntries = await fetchCursorUsageEvents(cursorToken, pricing)
+        const cursorEntries = await fetchCursorUsageEvents(cursorToken)
         allEntries.push(...cursorEntries)
       }
     } catch {
@@ -796,7 +786,7 @@ export async function getChartData(
     try {
       const cursorToken = getCursorToken()
       if (cursorToken) {
-        const cursorEntries = await fetchCursorUsageEvents(cursorToken, pricing)
+        const cursorEntries = await fetchCursorUsageEvents(cursorToken)
         allEntries.push(...cursorEntries)
       }
     } catch {
